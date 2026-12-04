@@ -279,7 +279,7 @@ class DevServerRunner {
           ...arguments,
           serverDartFilePath,
         ],
-        runInShell: true,
+        runInShell: _isWindows,
       );
 
       // On Windows listen for CTRL-C and use taskkill to kill
