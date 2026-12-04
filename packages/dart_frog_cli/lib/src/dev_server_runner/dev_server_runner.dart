@@ -273,12 +273,13 @@ class DevServerRunner {
       final process = _serverProcess = await _startProcess(
         'dart',
         [
+          'run',
           enableVmServiceFlag,
           '--enable-asserts',
           ...arguments,
           serverDartFilePath,
         ],
-        runInShell: true,
+        runInShell: _isWindows,
       );
 
       // On Windows listen for CTRL-C and use taskkill to kill
