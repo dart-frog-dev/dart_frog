@@ -6,6 +6,9 @@
 build/
 pubspec.lock
 
+# Files and directories created by dart frog
+.dart_frog
+
 # Test related files
 coverage/
 

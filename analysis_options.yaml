@@ -1,4 +1,5 @@
 include: packages/dart_frog_lint/lib/recommended.yaml
 analyzer:
   exclude:
+    - "**/build/**"
     - bricks/**/__brick__/**

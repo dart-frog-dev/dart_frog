@@ -5,6 +5,15 @@ environment:
   sdk: ^3.5.0
 
 workspace:
+  - examples/basic_authentication
+  - examples/bearer_authentication
+  - examples/counter
+  - examples/echo
+  - examples/hello_world
+  - examples/kitchen_sink
+  - examples/todos
+  - examples/web_socket_counter
+
   - packages/dart_frog
   - packages/dart_frog_auth
   - packages/dart_frog_cli
