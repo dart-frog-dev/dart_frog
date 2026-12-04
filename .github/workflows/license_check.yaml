@@ -1,4 +1,4 @@
-name: license_dart_frog_test
+name: license_check
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -7,17 +7,15 @@ concurrency:
 on:
   pull_request:
     paths:
-      - "packages/dart_frog_test/pubspec.yaml"
-      - ".github/workflows/license_dart_frog_test.yaml"
+      - "pubspec.lock"
   push:
     branches:
       - main
     paths:
-      - "packages/dart_frog_test/pubspec.yaml"
-      - ".github/workflows/license_dart_frog_test.yaml"
+      - "pubspec.lock"
 
 jobs:
   license_check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/license_check.yml@v2
     with:
-      working_directory: packages/dart_frog_test
+      working_directory: .
