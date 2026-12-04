@@ -7,12 +7,12 @@ concurrency:
 on:
   pull_request:
     paths:
-      - "pubspec.lock"
+      - "packages/**/pubspec.yaml"
   push:
     branches:
       - main
     paths:
-      - "pubspec.lock"
+      - "packages/**/pubspec.yaml"
 
 jobs:
   license_check:
