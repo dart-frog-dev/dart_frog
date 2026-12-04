@@ -1,6 +1,7 @@
 name: dart_frog_web_socket
 description: WebSocket support for Dart Frog — a fast, minimalistic backend framework for Dart.
 version: 1.0.3
+resolution: workspace
 homepage: https://dart-frog.dev
 repository: https://github.com/dart-frog-dev/dart_frog
 issue_tracker: https://github.com/dart-frog-dev/dart_frog/issues
@@ -12,7 +13,7 @@ screenshots:
     path: assets/logo.png
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ^3.5.0
 
 dependencies:
   dart_frog: ^1.0.0
