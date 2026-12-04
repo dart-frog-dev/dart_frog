@@ -1,0 +1,14 @@
+name: root
+description: The workspace root for the Dart Frog monorepo.
+
+environment:
+  sdk: ^3.5.0
+
+workspace:
+  - packages/dart_frog
+  - packages/dart_frog_auth
+  - packages/dart_frog_cli
+  - packages/dart_frog_gen
+  - packages/dart_frog_lint
+  - packages/dart_frog_test
+  - packages/dart_frog_web_socket
