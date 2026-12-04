@@ -409,9 +409,7 @@ void main() {
           '_middleware',
           directory: projectDirectory,
         ),
-        failsWith(
-          stderr: 'Cannot create middleware inside another middleware.',
-        ),
+        failsWith(stderr: 'Cannot create middleware inside of middleware.'),
       );
     });
 

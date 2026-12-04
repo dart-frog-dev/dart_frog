@@ -159,12 +159,9 @@ void _preGenMiddleware(
 
   const middlewareFilename = '_middleware.dart';
 
-  final createsMiddlewareOfMiddleware = routePath
-      .split('/')
-      .where((segment) => segment.isNotEmpty)
-      .contains('_middleware');
-  if (createsMiddlewareOfMiddleware) {
-    context.logger.err('Cannot create middleware inside another middleware.');
+  final containsMiddleware = routePath.split('/').contains(middlewareFilename);
+  if (containsMiddleware) {
+    context.logger.err('Cannot create middleware inside of middleware.');
     return exit(1);
   }
 

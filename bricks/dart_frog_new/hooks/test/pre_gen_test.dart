@@ -489,9 +489,7 @@ void main() {
         );
 
         verify(
-          () => logger.err(
-            '''Cannot create middleware inside another middleware.''',
-          ),
+          () => logger.err('Cannot create middleware inside of middleware.'),
         );
         expect(exitCalls, equals([1]));
       });
