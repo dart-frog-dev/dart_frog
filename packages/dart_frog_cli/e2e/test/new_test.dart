@@ -232,8 +232,7 @@ void main() {
           () =>
               dartFrogNewRoute('/existing_rogue', directory: projectDirectory),
           failsWith(
-            stderr:
-                'Failed to create route: Rogue route detected. '
+            stderr: 'Failed to create route: Rogue route detected. '
                 'Rename routes${slash}existing_rogue.dart to '
                 'routes${slash}existing_rogue${slash}index.dart.',
           ),
@@ -256,8 +255,7 @@ void main() {
             directory: projectDirectory,
           ),
           failsWith(
-            stderr:
-                'Failed to create route: '
+            stderr: 'Failed to create route: '
                 'Route conflict detected. '
                 'routes${slash}conflicting_route.dart and '
                 'routes${slash}conflicting_route${slash}index.dart '
@@ -390,8 +388,7 @@ void main() {
           directory: projectDirectory,
         ),
         failsWith(
-          stderr:
-              'There is already a middleware at '
+          stderr: 'There is already a middleware at '
               'routes${slash}existing_middleware${slash}_middleware.dart',
         ),
       );
@@ -425,8 +422,7 @@ void main() {
           directory: projectDirectory,
         ),
         failsWith(
-          stderr:
-              'Failed to create middleware: '
+          stderr: 'Failed to create middleware: '
               'Duplicate parameter name found: id',
         ),
       );
@@ -475,8 +471,7 @@ void main() {
             directory: projectDirectory,
           ),
           failsWith(
-            stderr:
-                'Failed to create middleware: Rogue route detected. '
+            stderr: 'Failed to create middleware: Rogue route detected. '
                 'Rename routes${slash}existing_rogue.dart to '
                 'routes${slash}existing_rogue${slash}index.dart.',
           ),
@@ -501,8 +496,7 @@ void main() {
               directory: projectDirectory,
             ),
             failsWith(
-              stderr:
-                  'Failed to create middleware: Route conflict detected. '
+              stderr: 'Failed to create middleware: Route conflict detected. '
                   'routes${slash}conflicting_route.dart and '
                   'routes${slash}conflicting_route${slash}index.dart both '
                   'resolve to /conflicting_route.',
