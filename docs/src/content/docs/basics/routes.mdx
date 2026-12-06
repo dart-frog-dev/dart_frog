@@ -489,6 +489,18 @@ Response onRequest(RequestContext context, String page) {
 }
 ```
 
+When a wildcard route is inside a dynamic directory, the parameters of the
+directories come first and the wildcard path is the last one. For example,
+`routes/[org]/files/[...path].dart` receives both:
+
+```dart
+import 'package:dart_frog/dart_frog.dart';
+
+Response onRequest(RequestContext context, String org, String path) {
+  return Response(body: '$org: $path');
+}
+```
+
 :::caution
 
 Wildcard routes **must** be unique leaf routes on their route node, meaning that
