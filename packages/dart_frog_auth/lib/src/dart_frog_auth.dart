@@ -10,7 +10,6 @@ extension on Map<String, String> {
   /// matches [type] case-insensitively (RFC 9110 §11.1), or `null` otherwise.
   String? authorization(String type) {
     final value = this['Authorization']?.trim().split(_whitespace);
-
     return switch (value) {
       [final scheme, final credentials]
           when scheme.toLowerCase() == type.toLowerCase() =>

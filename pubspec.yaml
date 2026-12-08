@@ -1,0 +1,23 @@
+name: root
+description: The workspace root for the Dart Frog monorepo.
+
+environment:
+  sdk: ^3.5.0
+
+workspace:
+  - examples/basic_authentication
+  - examples/bearer_authentication
+  - examples/counter
+  - examples/echo
+  - examples/hello_world
+  - examples/kitchen_sink
+  - examples/todos
+  - examples/web_socket_counter
+
+  - packages/dart_frog
+  - packages/dart_frog_auth
+  - packages/dart_frog_cli
+  - packages/dart_frog_gen
+  - packages/dart_frog_lint
+  - packages/dart_frog_test
+  - packages/dart_frog_web_socket
