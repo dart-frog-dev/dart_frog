@@ -671,6 +671,42 @@ void main() {
       },
     );
 
+    test('parses cookie values containing = and loose separators', () async {
+      Map<String, String>? captured;
+      when(() => request.headers).thenReturn({
+        'Cookie': 'token=abc==;session=xyz; theme = dark ;',
+      });
+      final middleware = cookieAuthentication<_User>(
+        authenticator: (_, cookies) async {
+          captured = cookies;
+          return _User('');
+        },
+      );
+
+      final response = await middleware((_) async => Response())(context);
+
+      expect(response.statusCode, equals(HttpStatus.ok));
+      expect(
+        captured,
+        equals({'token': 'abc==', 'session': 'xyz', 'theme': 'dark'}),
+      );
+    });
+
+    test('returns 401 for a malformed Cookie header', () async {
+      for (final header in ['', 'flag', '; ;']) {
+        when(() => request.headers).thenReturn({'Cookie': header});
+        final middleware = cookieAuthentication<_User>(
+          authenticator: (_, __) async => _User(''),
+        );
+        final response = await middleware((_) async => Response())(context);
+        expect(
+          response.statusCode,
+          equals(HttpStatus.unauthorized),
+          reason: 'header: "$header"',
+        );
+      }
+    });
+
     test("skips routes that doesn't match the custom predicate", () async {
       var called = false;
 

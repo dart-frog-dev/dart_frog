@@ -48,12 +48,18 @@ extension on Map<String, String> {
     final cookieString = this['Cookie'];
     if (cookieString == null) return null;
 
-    final cookiesEntries = cookieString.split('; ').map((cookie) {
-      final [key, value] = cookie.split('=');
-      return MapEntry(key, value);
-    });
+    final cookies = <String, String>{};
+    for (final pair in cookieString.split(';')) {
+      // Split on the first '=' only: values may contain '=' themselves,
+      // as base64 and JWT-style tokens do.
+      final separator = pair.indexOf('=');
+      if (separator <= 0) continue;
+      final key = pair.substring(0, separator).trim();
+      if (key.isEmpty) continue;
+      cookies[key] = pair.substring(separator + 1).trim();
+    }
 
-    return Map.fromEntries(cookiesEntries);
+    return cookies.isEmpty ? null : cookies;
   }
 }
 
