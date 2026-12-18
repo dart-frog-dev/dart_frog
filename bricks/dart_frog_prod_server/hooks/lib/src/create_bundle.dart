@@ -13,7 +13,6 @@ Future<void> createBundle({
   final dartFrogDirectoryPath = path.join(projectDirectory.path, '.dart_frog');
   final dartFrogDirectory = io.Directory(dartFrogDirectoryPath);
   final bundlingProgress = context.logger.progress('Bundling sources');
-  final tempDirectory = await io.Directory.systemTemp.createTemp();
 
   if (buildDirectory.existsSync()) {
     await buildDirectory.delete(recursive: true);
@@ -24,15 +23,24 @@ Future<void> createBundle({
   }
 
   try {
-    await copyPath(
-      projectDirectory.path,
-      '${tempDirectory.path}${path.separator}',
-    );
+    // List the sources before creating build/ so we never copy it into itself.
+    final sources = await projectDirectory.list().toList();
+    await buildDirectory.create(recursive: true);
+    for (final source in sources) {
+      final name = path.basename(source.path);
+      if (name == '.git' || name == '.gitignore') continue;
+
+      final destination = path.join(buildDirectory.path, name);
+      if (source is io.Directory) {
+        await copyPath(source.path, destination);
+      } else if (source is io.File) {
+        await source.copy(destination);
+      }
+    }
     bundlingProgress.complete();
   } on Exception catch (error) {
     bundlingProgress.fail();
     context.logger.err('$error');
     return exit(1);
   }
-  await copyPath(tempDirectory.path, buildDirectory.path);
 }
