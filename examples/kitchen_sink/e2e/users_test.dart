@@ -33,5 +33,16 @@ void main() {
       expect(response.statusCode, equals(HttpStatus.ok));
       expect(response.body, equals('$greeting $name (user $id)'));
     });
+
+    test('GET /users/<id>/files/<path> responds with "user <id> file <path>"',
+        () async {
+      const id = 'id';
+      const path = 'docs/readme.txt';
+      final response = await http.get(
+        Uri.parse('http://localhost:8080/users/$id/files/$path'),
+      );
+      expect(response.statusCode, equals(HttpStatus.ok));
+      expect(response.body, equals('user $id file $path'));
+    });
   });
 }
