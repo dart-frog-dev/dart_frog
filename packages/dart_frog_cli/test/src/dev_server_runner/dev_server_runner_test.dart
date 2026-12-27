@@ -955,6 +955,7 @@ runs codegen with debounce when changes are made to the public or routes directo
             dartVmServicePort: dartVmServicePort,
             workingDirectory: Directory.current,
             directoryWatcher: (_) => directoryWatcher,
+            isWindows: false,
             startProcess: (_, __, {runInShell = false}) async => process,
             sigint: sigint,
             runProcess: (String executable, List<String> arguments) async {
@@ -997,6 +998,7 @@ lib/my_model.g.dart:53:20: Warning: Operand of null-aware operation '!' has type
             dartVmServicePort: dartVmServicePort,
             workingDirectory: Directory.current,
             directoryWatcher: (_) => directoryWatcher,
+            isWindows: false,
             startProcess: (_, __, {runInShell = false}) async => process,
             sigint: sigint,
             runtimeCompatibilityCallback: (_) => true,
@@ -1040,6 +1042,7 @@ Could not start the VM service: localhost:8181 is already in use.''';
             dartVmServicePort: dartVmServicePort,
             workingDirectory: Directory.current,
             directoryWatcher: (_) => directoryWatcher,
+            isWindows: false,
             startProcess: (_, __, {runInShell = false}) async => process,
             sigint: sigint,
             runProcess: (String executable, List<String> arguments) async {

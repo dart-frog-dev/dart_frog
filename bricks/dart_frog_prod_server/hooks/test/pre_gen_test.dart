@@ -123,7 +123,7 @@ void main() {
 
       verify(
         () => logger.err(
-          '''Route conflict detected. ${lightCyan.wrap('routes/hello.dart')} and ${lightCyan.wrap('routes/hello/index.dart')} both resolve to ${lightCyan.wrap('/hello')}.''',
+          '''Route conflict detected. ${lightCyan.wrap(path.join('routes', 'hello.dart'))} and ${lightCyan.wrap(path.join('routes', 'hello', 'index.dart'))} both resolve to ${lightCyan.wrap('/hello')}.''',
         ),
       );
       expect(exitCalls, equals([1]));
@@ -157,7 +157,7 @@ void main() {
 
       verify(
         () => logger.err(
-          '''Rogue route detected.${defaultForeground.wrap(' ')}Rename ${lightCyan.wrap('routes/hello.dart')} to ${lightCyan.wrap('routes/hello/index.dart')}.''',
+          '''Rogue route detected.${defaultForeground.wrap(' ')}Rename ${lightCyan.wrap(path.join('routes', 'hello.dart'))} to ${lightCyan.wrap(path.join('routes', 'hello', 'index.dart'))}.''',
         ),
       );
       expect(exitCalls, equals([1]));

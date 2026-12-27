@@ -38,11 +38,9 @@ Future<List<String>> createExternalPackagesFolder({
 
   if (externalPathDependencies.isEmpty) return [];
 
+  const packagesDirectoryName = '.dart_frog_path_dependencies';
   final packagesDirectory = Directory(
-    pathResolver.join(
-      buildDirectory.path,
-      '.dart_frog_path_dependencies',
-    ),
+    pathResolver.join(buildDirectory.path, packagesDirectoryName),
   )..createSync(recursive: true);
 
   final copiedExternalPathDependencies = await Future.wait(
@@ -69,10 +67,9 @@ Future<List<String>> createExternalPackagesFolder({
     overrides: {
       for (final externalDependency in copiedExternalPathDependencies)
         externalDependency.name: {
-          'path': path.relative(
-            externalDependency.path,
-            from: buildDirectory.path,
-          ),
+          // A build created on Windows may run in a Linux container.
+          'path':
+              path.posix.join(packagesDirectoryName, externalDependency.name),
         },
     },
   );
