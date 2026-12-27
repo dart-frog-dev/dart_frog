@@ -47,6 +47,11 @@ void main() {
         '$fooPackageDirectory -> $fooPackageDirectoryTarget',
         '$secondFooPackageDirectory -> $secondFooPackageDirectoryTarget',
       ]);
+      final overrides = File(
+        path.join(projectDirectory.path, 'build', 'pubspec_overrides.yaml'),
+      ).readAsStringSync();
+      expect(overrides, contains('.dart_frog_path_dependencies/foo'));
+      expect(overrides, contains('.dart_frog_path_dependencies/second_foo'));
     });
 
     test("doesn't bundle internal path dependencies", () async {
@@ -114,12 +119,11 @@ dependency_overrides:
         'foo',
       );
       expect(copyCalls, ['$from -> $to']);
-      expect(
-        File(
-          path.join(projectDirectory.path, 'build', 'pubspec_overrides.yaml'),
-        ).readAsStringSync(),
-        contains(existingOverrides),
-      );
+      final overrides = File(
+        path.join(projectDirectory.path, 'build', 'pubspec_overrides.yaml'),
+      ).readAsStringSync();
+      expect(overrides, contains(existingOverrides));
+      expect(overrides, contains('.dart_frog_path_dependencies/foo'));
     });
   });
 }

@@ -89,8 +89,9 @@ void main() {
       verify(
         () => logger.info('Start the production server by running:'),
       ).called(1);
+      final server = path.join('build', 'bin', 'server.dart');
       verify(
-        () => logger.info('${lightCyan.wrap('dart build/bin/server.dart')}'),
+        () => logger.info('${lightCyan.wrap('dart $server')}'),
       ).called(1);
       verifyNever(() => logger.err(any()));
     });

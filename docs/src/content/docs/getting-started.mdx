@@ -94,6 +94,11 @@ anywhere:
 dart_frog build
 ```
 
+If your app uses path dependencies outside the project, Dart Frog copies them
+into the build and writes their paths with forward slashes in
+`build/pubspec_overrides.yaml`. This lets a Linux container resolve those
+dependencies even when you build on Windows.
+
 ## Uninstalling 🗑️
 
 To uninstall Dart Frog completely, the

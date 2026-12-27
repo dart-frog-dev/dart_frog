@@ -174,10 +174,9 @@ resolution: null
 
     group('when unable to read pubspec_overrides', () {
       setUp(() {
-        final pubspecOverrides = File(
-          path.join(projectDirectory.path, 'pubspec_overrides.yaml'),
-        )..createSync();
-        Process.runSync('chmod', ['000', pubspecOverrides.path]);
+        // Invalid UTF-8 makes readAsStringSync fail on every platform.
+        File(path.join(projectDirectory.path, 'pubspec_overrides.yaml'))
+            .writeAsBytesSync([0xff]);
       });
 
       test('exits with error', () {
@@ -193,7 +192,7 @@ resolution: null
         expect(contents, hasLength(2));
         expect(exitCalls, equals([1]));
         verify(
-          () => logger.err(any(that: contains('Permission denied'))),
+          () => logger.err(any(that: contains('pubspec_overrides.yaml'))),
         ).called(1);
       });
     });
