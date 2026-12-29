@@ -1,0 +1,96 @@
+---
+title: 🎈 Fly.io
+url: /fly
+description: How to deploy a Dart Frog application to Fly.io.
+sidebar:
+  order: 7
+---
+
+[Fly.io](https://fly.io) runs Docker images on machines close to your users. It
+works with the `Dockerfile` that `dart_frog build` creates.
+
+## Prerequisites
+
+Before you get started, you'll need:
+
+- A [Fly.io account](https://fly.io/app/sign-up)
+- [flyctl](https://docs.fly.io/flyctl/install), the Fly.io CLI
+
+:::caution
+
+You can incur costs when running this quickstart. For more details, see
+[Fly.io Pricing](https://fly.io/pricing).
+
+:::
+
+Then log in:
+
+```bash
+fly auth login
+```
+
+## Deploying
+
+### 1. Build your API for production use
+
+In the root of your project, run:
+
+```bash
+dart_frog build
+```
+
+This will create a `/build` directory with all the files needed to deploy your
+API.
+
+### 2. Launch your API
+
+```bash
+fly launch --path build
+```
+
+This creates the app, writes its settings to `build/fly.toml` and deploys it.
+The URL is printed at the end.
+
+### 3. Keep your `fly.toml`
+
+`dart_frog build` deletes the `/build` directory every time it runs, so move
+`fly.toml` to the root of your project:
+
+```bash
+mv build/fly.toml fly.toml
+```
+
+`dart_frog build` copies it back into `/build` from there.
+
+### 4. Deploy changes
+
+```bash
+dart_frog build
+fly deploy build
+```
+
+:::note
+
+By default, machines stop when there is no traffic and start again on the next
+request. To keep one running, set `min_machines_running = 1` in `fly.toml` and
+deploy again.
+
+:::
+
+## Environment variables
+
+Use secrets for passwords and API keys:
+
+```bash
+fly secrets set MY_SECRET=value
+```
+
+You can read them with `Platform.environment` from `dart:io`. Everything else
+can go in the `[env]` section of `fly.toml`.
+
+## Additional Resources
+
+- [`fly launch` docs](https://docs.fly.io/flyctl/cmd/fly_launch)
+- [App configuration (`fly.toml`)](https://docs.fly.io/reference/configuration)
+- [Autostop and autostart](https://docs.fly.io/launch/autostop-autostart)
+- [Custom domains](https://docs.fly.io/networking/custom-domain)
