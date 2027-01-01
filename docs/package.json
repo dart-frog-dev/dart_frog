@@ -13,19 +13,19 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-satteri": "^0.4.10",
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.13",
-    "satteri": "^0.11.7",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.4",
+    "satteri": "^0.12.0",
     "sharp": "^0.35.6",
-    "starlight-blog": "^0.31.0"
+    "starlight-blog": "^0.31.1"
   },
   "devDependencies": {
     "@astrojs/starlight-tailwind": "^5.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "starlight-links-validator": "^0.27.1"
+    "starlight-links-validator": "^0.27.2"
   }
 }
